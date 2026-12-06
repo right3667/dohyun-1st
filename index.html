@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>우리 아기 첫돌 초대장</title>
+  <title>김도현 첫돌 초대장</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Noto Serif KR & Noto Sans KR -->
@@ -47,30 +47,6 @@
       box-shadow: 0 20px 50px rgba(47, 46, 44, 0.08);
     }
 
-    /* 커스텀 스크롤바 숨김 (가로 갤러리용) */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* 은은한 등장 애니메이션 */
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .animate-fade-up {
-      animation: fadeUp 0.7s ease-out forwards;
-    }
-
     /* 토스트 알림 애니메이션 */
     @keyframes toastPop {
       0% { opacity: 0; transform: translate(-50%, 16px); }
@@ -85,19 +61,8 @@
 </head>
 <body class="min-h-screen flex flex-col items-center justify-start py-0 sm:py-6 selection:bg-goldLight selection:text-charcoal">
 
-  <!-- 상단 상태 바 / 미리보기 모드 컨트롤 (편집 모드일 때만 보임) -->
-  <div id="topPreviewBanner" class="hidden fixed top-0 left-0 right-0 z-50 bg-charcoal/90 backdrop-blur-md text-cream px-4 py-2.5 flex items-center justify-between max-w-[480px] mx-auto rounded-b-2xl shadow-lg">
-    <span class="text-xs font-medium tracking-wide flex items-center gap-1.5">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-      하객 미리보기 모드 중
-    </span>
-    <button onclick="togglePreviewMode()" class="text-xs bg-gold text-white px-3 py-1 rounded-full font-medium hover:bg-amber-600 transition">
-      편집 버튼 다시 켜기
-    </button>
-  </div>
-
   <!-- 메인 모바일 초대장 컨테이너 (최대 너비 480px) -->
-  <main class="invitation-card w-full max-w-[480px] min-h-screen sm:rounded-[32px] overflow-hidden relative pb-24 border border-stone-200/70">
+  <main class="invitation-card w-full max-w-[480px] min-h-screen sm:rounded-[32px] overflow-hidden relative pb-12 border border-stone-200/70">
 
     <!-- 1. 커버 / 히어로 섹션 -->
     <section class="relative px-6 pt-12 pb-10 text-center bg-gradient-to-b from-[#F7F2E9] via-[#FDFBF7] to-[#FDFBF7] overflow-hidden">
@@ -117,7 +82,7 @@
       <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sand border border-goldLight/80 text-gold text-xs font-medium tracking-widest mb-5">
         <span>첫 돌 초 대 장</span>
         <span class="text-goldLight">|</span>
-        <span id="heroDdayBadge" class="font-semibold text-sageDark">D-20</span>
+        <span id="heroDdayBadge" class="font-semibold text-sageDark">D-Day</span>
       </div>
 
       <!-- 아기 이름 & 생년월일 -->
@@ -129,7 +94,7 @@
         2026. 01. 09 탄생
       </p>
 
-      <!-- 메인 커버 일러스트 프레임 (전통 돌상 + 미니멀 보태니컬 아치) -->
+      <!-- 메인 커버 사진 프레임 (직접 사진 경로 수정 시 src만 교체하세요) -->
       <div class="relative mx-auto w-64 h-72 rounded-t-full bg-sand/70 border border-goldLight p-3 shadow-inner flex flex-col items-center justify-center overflow-hidden group">
         <img
           id="heroCoverPhoto"
@@ -138,12 +103,6 @@
           alt="아기 대표 사진"
           class="w-full h-full object-cover rounded-t-full transition duration-500 group-hover:scale-105"
         />
-        <!-- 사진 변경 빠른 버튼 (비밀번호 보호) -->
-        <button type="button" onclick="triggerProtectedPhotoInput('heroPhotoInput')" class="edit-only-ui cursor-pointer absolute bottom-3 right-3 bg-white/90 backdrop-blur text-charcoal text-[11px] font-medium px-2.5 py-1.5 rounded-full shadow border border-stone-200 hover:bg-gold hover:text-white transition flex items-center gap-1">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <span>대표사진</span>
-        </button>
-        <input type="file" id="heroPhotoInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'heroCoverPhoto')" />
       </div>
 
       <!-- 하단 일시/장소 요약 -->
@@ -201,10 +160,10 @@
       <div class="text-center mb-6">
         <span class="text-[11px] font-semibold tracking-[0.2em] text-sage uppercase">Gallery</span>
         <h2 class="font-serif text-xl font-semibold text-charcoal mt-1">도현이의 1년 기록</h2>
-        <p class="edit-only-ui text-xs text-warmGray mt-1.5">각 사진 우측 하단 아이콘을 눌러 아기 사진으로 변경할 수 있어요 (비밀번호 필요)</p>
+        <p class="text-xs text-warmGray mt-1.5">사진을 터치하면 크게 볼 수 있어요</p>
       </div>
 
-      <!-- 3장 성장 앨범 그리드 -->
+      <!-- 3장 성장 앨범 그리드 (직접 사진 경로 수정 시 각 img의 src를 교체하세요) -->
       <div class="grid grid-cols-3 gap-2.5">
         <!-- 사진 1 -->
         <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm group">
@@ -217,10 +176,6 @@
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
           <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-xs">100일</span>
-          <button type="button" onclick="triggerProtectedPhotoInput('galleryInput1')" class="edit-only-ui cursor-pointer absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow hover:bg-gold hover:text-white transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-          </button>
-          <input type="file" id="galleryInput1" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'galleryPhoto1')" />
         </div>
 
         <!-- 사진 2 -->
@@ -234,10 +189,6 @@
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
           <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-xs">200일</span>
-          <button type="button" onclick="triggerProtectedPhotoInput('galleryInput2')" class="edit-only-ui cursor-pointer absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow hover:bg-gold hover:text-white transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-          </button>
-          <input type="file" id="galleryInput2" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'galleryPhoto2')" />
         </div>
 
         <!-- 사진 3 -->
@@ -251,10 +202,6 @@
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
           <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-xs">첫돌</span>
-          <button type="button" onclick="triggerProtectedPhotoInput('galleryInput3')" class="edit-only-ui cursor-pointer absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow hover:bg-gold hover:text-white transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-          </button>
-          <input type="file" id="galleryInput3" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'galleryPhoto3')" />
         </div>
       </div>
     </section>
@@ -350,62 +297,7 @@
       </div>
     </section>
 
-    <!-- 6. 재미로 보는 돌잡이 투표 -->
-    <section class="px-6 py-10">
-      <div class="text-center mb-6">
-        <span class="text-[11px] font-semibold tracking-[0.2em] text-sage uppercase">Doljabi Vote</span>
-        <h2 class="font-serif text-xl font-semibold text-charcoal mt-1">도현이는 무엇을 잡을까요?</h2>
-        <p class="text-xs text-warmGray mt-1.5">하객분들의 예상을 투표해 주세요! (중복 가능)</p>
-      </div>
-
-      <div id="doljabiList" class="space-y-2.5">
-        <!-- JS로 투표 항목 렌더링 -->
-      </div>
-      <p id="totalVotesText" class="text-right text-[11px] text-warmGray mt-3">총 24명 참여 중</p>
-    </section>
-
-    <!-- 7. 참석 여부 및 축하 방명록 -->
-    <section class="px-6 py-10 bg-sand/45 border-y border-stone-200/60">
-      <div class="text-center mb-6">
-        <span class="text-[11px] font-semibold tracking-[0.2em] text-sage uppercase">Guestbook & RSVP</span>
-        <h2 class="font-serif text-xl font-semibold text-charcoal mt-1">축하 메시지와 참석 여부</h2>
-        <p class="text-xs text-warmGray mt-1.5">따뜻한 축하 한마디를 남겨주세요</p>
-      </div>
-
-      <!-- 작성 폼 -->
-      <form onsubmit="submitGuestbook(event)" class="bg-white rounded-3xl p-5 border border-stone-200/80 shadow-xs space-y-3.5">
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[11px] font-medium text-warmGray mb-1">성함</label>
-            <input type="text" id="guestName" required placeholder="예: 홍길동 이모" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-stone-200 text-sm focus:outline-none focus:border-gold" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-medium text-warmGray mb-1">참석 여부</label>
-            <select id="guestAttend" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-stone-200 text-sm focus:outline-none focus:border-gold">
-              <option value="참석">기쁜 마음으로 참석</option>
-              <option value="불참">마음으로 축하 (불참)</option>
-              <option value="미정">일정 확인 중 (미정)</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-medium text-warmGray mb-1">축하 메시지</label>
-          <textarea id="guestMessage" rows="2" required placeholder="첫돌을 진심으로 축하해요! 건강하고 밝게 자라렴 ♥" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-stone-200 text-sm focus:outline-none focus:border-gold resize-none"></textarea>
-        </div>
-
-        <button type="submit" class="w-full py-3 rounded-xl bg-sage hover:bg-sageDark text-white text-sm font-semibold shadow-xs transition">
-          축하 메시지 등록하기
-        </button>
-      </form>
-
-      <!-- 방명록 리스트 -->
-      <div id="guestbookList" class="mt-5 space-y-2.5 max-h-72 overflow-y-auto pr-0.5">
-        <!-- JS로 방명록 카드 렌더링 -->
-      </div>
-    </section>
-
-    <!-- 8. 마음 전하실 곳 (계좌번호 아코디언) -->
+    <!-- 6. 마음 전하실 곳 (계좌번호 아코디언) -->
     <section class="px-6 py-10">
       <div class="text-center mb-5">
         <span class="text-[11px] font-semibold tracking-[0.2em] text-sage uppercase">Heartfelt Gift</span>
@@ -448,8 +340,8 @@
       </div>
     </section>
 
-    <!-- 9. 하단 공유 & 푸터 -->
-    <footer class="px-6 pt-4 pb-10 text-center">
+    <!-- 7. 하단 공유 & 푸터 -->
+    <footer class="px-6 pt-4 pb-8 text-center">
       <button onclick="shareInvitation()" class="w-full py-3.5 rounded-2xl bg-charcoal hover:bg-black text-cream text-sm font-medium shadow-md flex items-center justify-center gap-2 transition">
         <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
         <span>초대장 문구 & 링크 복사하기</span>
@@ -462,161 +354,6 @@
 
   </main>
 
-  <!-- 플로팅 편집 컨트롤 바 (하단 고정, 미리보기 모드 시 숨김) -->
-  <div id="floatingEditBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[440px] bg-charcoal/95 backdrop-blur-md text-cream px-3 py-2.5 rounded-full shadow-2xl border border-white/10 flex items-center justify-between gap-2">
-    <button onclick="requestEditModal()" class="flex-1 py-2 px-4 rounded-full bg-gold hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition shadow">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-      <span>초대장 내용 수정하기</span>
-    </button>
-    <button onclick="togglePreviewMode()" class="py-2 px-3.5 rounded-full bg-white/10 hover:bg-white/20 text-cream text-xs font-medium transition shrink-0" title="하객에게 보이는 화면만 보기">
-      미리보기
-    </button>
-  </div>
-
-  <!-- 비밀번호 인증 모달 -->
-  <div id="passwordModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-cream w-full max-w-[340px] rounded-3xl shadow-2xl p-6 border border-stone-200 animate-fade-up">
-      <div class="text-center mb-4">
-        <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center mx-auto mb-2.5">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-        </div>
-        <h3 class="font-serif text-base font-bold text-charcoal">관리자 비밀번호 확인</h3>
-        <p class="text-xs text-warmGray mt-1">내용 수정 및 사진 변경을 위해 비밀번호를 입력해 주세요</p>
-      </div>
-
-      <form onsubmit="submitPasswordCheck(event)" class="space-y-3">
-        <input
-          type="password"
-          id="adminPasswordInput"
-          inputmode="numeric"
-          maxlength="12"
-          required
-          placeholder="비밀번호 입력"
-          class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-center text-base tracking-widest focus:outline-none focus:border-gold"
-        />
-        <p id="passwordErrorMsg" class="hidden text-center text-xs text-rose-500 font-medium">비밀번호가 일치하지 않습니다.</p>
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <button type="button" onclick="closePasswordModal()" class="py-2.5 rounded-xl bg-sand hover:bg-stone-200 text-charcoal text-xs font-semibold transition">
-            취소
-          </button>
-          <button type="submit" class="py-2.5 rounded-xl bg-charcoal hover:bg-black text-cream text-xs font-semibold transition">
-            확인
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 편집 모달 (Drawer / Modal) -->
-  <div id="editModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-cream w-full max-w-[480px] max-h-[88vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-fade-up">
-      <!-- 모달 헤더 -->
-      <div class="px-6 py-4 bg-white border-b border-stone-200 flex items-center justify-between">
-        <div>
-          <h3 class="font-serif text-base font-bold text-charcoal">초대장 정보 수정</h3>
-          <p class="text-[11px] text-warmGray">입력한 내용이 초대장에 즉시 반영됩니다</p>
-        </div>
-        <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-sand flex items-center justify-center text-charcoal hover:bg-stone-200">
-          ✕
-        </button>
-      </div>
-
-      <!-- 모달 폼 본문 -->
-      <div class="p-6 overflow-y-auto space-y-5 text-sm">
-        <!-- 아기 및 부모 정보 -->
-        <div class="space-y-3">
-          <h4 class="text-xs font-bold text-sageDark uppercase tracking-wider">1. 아기 & 부모님 정보</h4>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs text-warmGray mb-1">아기 이름</label>
-              <input type="text" id="inputBabyName" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200" oninput="syncFormToCard()" />
-            </div>
-            <div>
-              <label class="block text-xs text-warmGray mb-1">아기 생년월일</label>
-              <input type="text" id="inputBirthDate" placeholder="2026. 01. 09 탄생" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200" oninput="syncFormToCard()" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs text-warmGray mb-1">아빠 성함</label>
-              <input type="text" id="inputDadName" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200" oninput="syncFormToCard()" />
-            </div>
-            <div>
-              <label class="block text-xs text-warmGray mb-1">엄마 성함</label>
-              <input type="text" id="inputMomName" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200" oninput="syncFormToCard()" />
-            </div>
-          </div>
-        </div>
-
-        <!-- 초대의 글 -->
-        <div class="space-y-2 pt-2 border-t border-stone-200">
-          <h4 class="text-xs font-bold text-sageDark uppercase tracking-wider">2. 초대의 글</h4>
-          <textarea id="inputGreeting" rows="5" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs leading-relaxed" oninput="syncFormToCard()"></textarea>
-        </div>
-
-        <!-- 날짜 및 시간 -->
-        <div class="space-y-3 pt-2 border-t border-stone-200">
-          <h4 class="text-xs font-bold text-sageDark uppercase tracking-wider">3. 돌잔치 일시</h4>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs text-warmGray mb-1">잔치 날짜 (달력 연동)</label>
-              <input type="date" id="inputEventDate" value="2027-01-09" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200" onchange="syncFormToCard()" />
-            </div>
-            <div>
-              <label class="block text-xs text-warmGray mb-1">시간 표기</label>
-              <input type="text" id="inputEventTime" value="오전 11시" placeholder="예: 오전 11시 / 오후 6시" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200" oninput="syncFormToCard()" />
-            </div>
-          </div>
-        </div>
-
-        <!-- 장소 및 교통 -->
-        <div class="space-y-3 pt-2 border-t border-stone-200">
-          <h4 class="text-xs font-bold text-sageDark uppercase tracking-wider">4. 장소 및 오시는 길</h4>
-          <div>
-            <label class="block text-xs text-warmGray mb-1">장소명 (홀 이름 포함)</label>
-            <input type="text" id="inputVenueName" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200" oninput="syncFormToCard()" />
-          </div>
-          <div>
-            <label class="block text-xs text-warmGray mb-1">도로명/지번 주소</label>
-            <input type="text" id="inputVenueAddress" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200" oninput="syncFormToCard()" />
-          </div>
-          <div>
-            <label class="block text-xs text-warmGray mb-1">전화번호</label>
-            <input type="text" id="inputVenueTel" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200" oninput="syncFormToCard()" />
-          </div>
-          <div>
-            <label class="block text-xs text-warmGray mb-1">지하철/대중교통 안내</label>
-            <input type="text" id="inputSubwayInfo" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200" oninput="syncFormToCard()" />
-          </div>
-          <div>
-            <label class="block text-xs text-warmGray mb-1">주차 안내</label>
-            <input type="text" id="inputParkingInfo" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200" oninput="syncFormToCard()" />
-          </div>
-        </div>
-
-        <!-- 계좌번호 -->
-        <div class="space-y-3 pt-2 border-t border-stone-200">
-          <h4 class="text-xs font-bold text-sageDark uppercase tracking-wider">5. 마음 전하실 곳 (계좌번호)</h4>
-          <div>
-            <label class="block text-xs text-warmGray mb-1">아빠 계좌 (은행 계좌번호 예금주)</label>
-            <input type="text" id="inputDadAccount" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200" oninput="syncFormToCard()" />
-          </div>
-          <div>
-            <label class="block text-xs text-warmGray mb-1">엄마 계좌 (은행 계좌번호 예금주)</label>
-            <input type="text" id="inputMomAccount" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200" oninput="syncFormToCard()" />
-          </div>
-        </div>
-      </div>
-
-      <!-- 모달 푸터 -->
-      <div class="p-4 bg-white border-t border-stone-200">
-        <button onclick="closeEditModal()" class="w-full py-3 rounded-xl bg-charcoal text-cream font-semibold text-sm hover:bg-black transition">
-          수정 완료 및 초대장 확인
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- 사진 크게 보기 라이트박스 -->
   <div id="lightboxModal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex flex-col items-center justify-center p-4">
     <img id="lightboxImg" src="" alt="확대 사진" class="max-w-full max-h-[75vh] rounded-2xl shadow-2xl object-contain" />
@@ -625,17 +362,13 @@
   </div>
 
   <!-- 토스트 알림 컨테이너 -->
-  <div id="toastContainer" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-10 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
 
   <script>
     // ==========================================
-    // 1. 초기 상태 데이터 & 관리자 비밀번호 설정
+    // 1. 초대장 기본 정보 (수동 수정 시 이 영역을 편집하세요)
     // ==========================================
-    const ADMIN_PASSWORD = '100522';
-    let isAdminUnlocked = false;
-    let pendingAdminAction = null;
-
-    const state = {
+    const invitationData = {
       babyName: '김도현',
       birthDate: '2026. 01. 09 탄생',
       dadName: '김의종',
@@ -649,78 +382,11 @@
       subwayInfo: '4호선 인덕원역 2번 출구에서 택시 약 7분 (포일숲속마을 방면)',
       parkingInfo: "매장 전용 주차장 이용 가능 (내비게이션에 '뜰안채2한정식' 또는 '양지편로 39-18' 검색)",
       dadAccount: '국민 123401-04-567890 (김의종)',
-      momAccount: '신한 110-456-789012 (강슬기)',
-      isPreviewMode: false,
-      votedId: null,
-      doljabiItems: [
-        { id: 'thread', icon: '🧵', name: '명주실', desc: '무병장수 · 건강', votes: 7 },
-        { id: 'pencil', icon: '✏️', name: '연필', desc: '학업성취 · 지혜', votes: 5 },
-        { id: 'money', icon: '💵', name: '엽전/돈', desc: '부귀영화 · 재물복', votes: 6 },
-        { id: 'stethoscope', icon: '🩺', name: '청진기', desc: '생명을 살리는 의사', votes: 3 },
-        { id: 'gavel', icon: '⚖️', name: '판사봉', desc: '정의로운 법조인', votes: 2 },
-        { id: 'mic', icon: '🎤', name: '마이크', desc: '끼와 재능 · 인기인', votes: 1 }
-      ],
-      guestbook: [
-        { name: '박지훈 삼촌', attend: '참석', message: '우리 도현이 벌써 첫돌이라니! 건강하게 자라줘서 고마워. 토요일에 꼭 갈게!', date: '방금 전' },
-        { name: '최수연 이모', attend: '참석', message: '의종 오빠 슬기 언니 일 년 동안 정말 고생 많았어요~ 도현이 첫 생일 너무 축하해♥', date: '1시간 전' }
-      ]
+      momAccount: '신한 110-456-789012 (강슬기)'
     };
 
     // ==========================================
-    // 2. 비밀번호 검증 및 잠금 해제 로직
-    // ==========================================
-    function requireAdminAuth(callback) {
-      if (isAdminUnlocked) {
-        callback();
-        return;
-      }
-      pendingAdminAction = callback;
-      const modal = document.getElementById('passwordModal');
-      const input = document.getElementById('adminPasswordInput');
-      const errMsg = document.getElementById('passwordErrorMsg');
-      input.value = '';
-      errMsg.classList.add('hidden');
-      modal.classList.remove('hidden');
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function closePasswordModal() {
-      document.getElementById('passwordModal').classList.add('hidden');
-      pendingAdminAction = null;
-    }
-
-    function submitPasswordCheck(event) {
-      event.preventDefault();
-      const input = document.getElementById('adminPasswordInput');
-      const errMsg = document.getElementById('passwordErrorMsg');
-
-      if (input.value === ADMIN_PASSWORD) {
-        isAdminUnlocked = true;
-        const action = pendingAdminAction;
-        closePasswordModal();
-        showToast('인증되었습니다.');
-        if (typeof action === 'function') action();
-      } else {
-        errMsg.classList.remove('hidden');
-        input.value = '';
-        input.focus();
-      }
-    }
-
-    function requestEditModal() {
-      requireAdminAuth(() => {
-        openEditModal();
-      });
-    }
-
-    function triggerProtectedPhotoInput(inputId) {
-      requireAdminAuth(() => {
-        document.getElementById(inputId).click();
-      });
-    }
-
-    // ==========================================
-    // 3. 유틸리티: 토스트 알림 & 클립보드 복사
+    // 2. 유틸리티: 토스트 알림 & 클립보드 복사
     // ==========================================
     function showToast(message) {
       const container = document.getElementById('toastContainer');
@@ -751,17 +417,17 @@
     }
 
     function copyAddress() {
-      copyRawText(state.venueAddress, '주소가 클립보드에 복사되었습니다.');
+      copyRawText(invitationData.venueAddress, '주소가 클립보드에 복사되었습니다.');
     }
 
     function shareInvitation() {
-      const formattedDate = formatKoreanDate(state.eventDate, state.eventTime);
-      const shareText = `[${state.babyName} 첫돌 초대장]\n소중한 분들을 모시고 ${state.babyName}의 첫 생일을 함께 축하하고자 합니다.\n\n• 일시: ${formattedDate}\n• 장소: ${state.venueName}\n• 주소: ${state.venueAddress}\n\n초대장 링크: ${window.location.href}`;
+      const formattedDate = formatKoreanDate(invitationData.eventDate, invitationData.eventTime);
+      const shareText = `[${invitationData.babyName} 첫돌 초대장]\n소중한 분들을 모시고 ${invitationData.babyName}의 첫 생일을 함께 축하하고자 합니다.\n\n• 일시: ${formattedDate}\n• 장소: ${invitationData.venueName}\n• 주소: ${invitationData.venueAddress}\n\n초대장 링크: ${window.location.href}`;
       copyRawText(shareText, '초대장 안내 문구와 링크가 복사되었습니다!');
     }
 
     // ==========================================
-    // 4. 날짜 포맷팅 & D-Day & 달력 렌더링
+    // 3. 날짜 포맷팅 & D-Day & 달력 렌더링
     // ==========================================
     function formatKoreanDate(dateStr, timeStr) {
       if (!dateStr) return '';
@@ -798,13 +464,11 @@
       const grid = document.getElementById('calendarDaysGrid');
       grid.innerHTML = '';
 
-      // 빈 칸 채우기
       for (let i = 0; i < firstDay; i++) {
         const empty = document.createElement('div');
         grid.appendChild(empty);
       }
 
-      // 날짜 채우기
       for (let d = 1; d <= lastDate; d++) {
         const cell = document.createElement('div');
         const currentDayOfWeek = (firstDay + d - 1) % 7;
@@ -824,50 +488,34 @@
     }
 
     // ==========================================
-    // 5. UI 동기화 (상태 -> 화면 반영)
+    // 4. 화면 렌더링 & 라이트박스 & 아코디언
     // ==========================================
-    function updateAllViews() {
-      document.getElementById('displayBabyName').textContent = state.babyName;
-      document.getElementById('displayBirthDate').textContent = state.birthDate;
-      document.getElementById('displayDadName').textContent = state.dadName;
-      document.getElementById('displayMomName').textContent = state.momName;
-      document.getElementById('displayGreeting').textContent = state.greeting;
+    function renderInvitation() {
+      document.getElementById('displayBabyName').textContent = invitationData.babyName;
+      document.getElementById('displayBirthDate').textContent = invitationData.birthDate;
+      document.getElementById('displayDadName').textContent = invitationData.dadName;
+      document.getElementById('displayMomName').textContent = invitationData.momName;
+      document.getElementById('displayGreeting').textContent = invitationData.greeting;
 
-      const fullDate = formatKoreanDate(state.eventDate, state.eventTime);
+      const fullDate = formatKoreanDate(invitationData.eventDate, invitationData.eventTime);
       document.getElementById('heroDateTimeSummary').textContent = fullDate;
       document.getElementById('calendarFullDateText').textContent = fullDate;
 
-      document.getElementById('heroVenueSummary').textContent = state.venueName;
-      document.getElementById('displayVenueName').textContent = state.venueName;
-      document.getElementById('displayVenueAddress').textContent = state.venueAddress;
-      document.getElementById('displayVenueTel').textContent = state.venueTel;
-      document.getElementById('displaySubwayInfo').textContent = state.subwayInfo;
-      document.getElementById('displayParkingInfo').textContent = state.parkingInfo;
+      document.getElementById('heroVenueSummary').textContent = invitationData.venueName;
+      document.getElementById('displayVenueName').textContent = invitationData.venueName;
+      document.getElementById('displayVenueAddress').textContent = invitationData.venueAddress;
+      document.getElementById('displayVenueTel').textContent = invitationData.venueTel;
+      document.getElementById('displaySubwayInfo').textContent = invitationData.subwayInfo;
+      document.getElementById('displayParkingInfo').textContent = invitationData.parkingInfo;
 
-      document.getElementById('displayDadAccount').textContent = state.dadAccount;
-      document.getElementById('displayMomAccount').textContent = state.momAccount;
+      document.getElementById('displayDadAccount').textContent = invitationData.dadAccount;
+      document.getElementById('displayMomAccount').textContent = invitationData.momAccount;
 
-      // 지도 링크 업데이트 (네이버지도 / 카카오맵)
-      const addressQuery = encodeURIComponent(state.venueAddress || state.venueName);
+      const addressQuery = encodeURIComponent(invitationData.venueAddress || invitationData.venueName);
       document.getElementById('naverMapLink').href = `https://map.naver.com/p/search/${addressQuery}`;
       document.getElementById('kakaoMapLink').href = `https://map.kakao.com/link/search/${addressQuery}`;
 
-      renderCalendar(state.eventDate);
-    }
-
-    // ==========================================
-    // 6. 사진 업로드 (FileReader) & 라이트박스
-    // ==========================================
-    function handlePhotoUpload(event, targetImgId) {
-      if (!isAdminUnlocked) return;
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        document.getElementById(targetImgId).src = e.target.result;
-        showToast('사진이 변경되었습니다.');
-      };
-      reader.readAsDataURL(file);
+      renderCalendar(invitationData.eventDate);
     }
 
     function openLightbox(src, caption) {
@@ -880,129 +528,6 @@
       document.getElementById('lightboxModal').classList.add('hidden');
     }
 
-    // ==========================================
-    // 7. 돌잡이 투표 인터랙션
-    // ==========================================
-    function renderDoljabi() {
-      const container = document.getElementById('doljabiList');
-      const totalVotes = state.doljabiItems.reduce((sum, item) => sum + item.votes, 0);
-      document.getElementById('totalVotesText').textContent = `총 ${totalVotes}명 참여 중`;
-
-      container.innerHTML = '';
-      state.doljabiItems.forEach((item) => {
-        const percent = totalVotes > 0 ? Math.round((item.votes / totalVotes) * 100) : 0;
-        const isSelected = state.votedId === item.id;
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.onclick = () => voteDoljabi(item.id);
-        btn.className = `w-full relative overflow-hidden rounded-2xl border p-3.5 text-left transition ${
-          isSelected
-            ? 'border-gold bg-white shadow-xs ring-2 ring-goldLight'
-            : 'border-stone-200/90 bg-white hover:border-goldLight'
-        }`;
-
-        btn.innerHTML = `
-          <div class="absolute inset-y-0 left-0 transition-all duration-500 ${
-            isSelected ? 'bg-gold/15' : 'bg-sand/80'
-          }" style="width: ${percent}%"></div>
-          <div class="relative flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <span class="text-xl">${item.icon}</span>
-              <div>
-                <div class="flex items-center gap-1.5">
-                  <span class="font-semibold text-sm text-charcoal">${item.name}</span>
-                  ${isSelected ? '<span class="text-[10px] bg-gold text-white px-1.5 py-0.5 rounded-full">내 선택</span>' : ''}
-                </div>
-                <p class="text-[11px] text-warmGray">${item.desc}</p>
-              </div>
-            </div>
-            <div class="text-right">
-              <span class="font-serif font-bold text-sm text-charcoal">${percent}%</span>
-              <span class="block text-[10px] text-warmGray">${item.votes}표</span>
-            </div>
-          </div>
-        `;
-        container.appendChild(btn);
-      });
-    }
-
-    function voteDoljabi(id) {
-      if (state.votedId === id) {
-        showToast('이미 선택하신 항목입니다.');
-        return;
-      }
-      if (state.votedId) {
-        const prevItem = state.doljabiItems.find((i) => i.id === state.votedId);
-        if (prevItem && prevItem.votes > 0) prevItem.votes -= 1;
-      }
-      const target = state.doljabiItems.find((i) => i.id === id);
-      if (target) {
-        target.votes += 1;
-        state.votedId = id;
-        renderDoljabi();
-        showToast(`'${target.name}'에 투표하셨습니다!`);
-      }
-    }
-
-    // ==========================================
-    // 8. 방명록 및 참석 여부
-    // ==========================================
-    function renderGuestbook() {
-      const list = document.getElementById('guestbookList');
-      list.innerHTML = '';
-
-      state.guestbook.forEach((entry) => {
-        let badgeStyle = 'bg-sage/15 text-sageDark';
-        if (entry.attend === '불참') badgeStyle = 'bg-stone-200 text-warmGray';
-        if (entry.attend === '미정') badgeStyle = 'bg-gold/15 text-amber-800';
-
-        const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl p-4 border border-stone-200/70 shadow-2xs';
-        card.innerHTML = `
-          <div class="flex items-center justify-between mb-1.5">
-            <div class="flex items-center gap-2">
-              <span class="font-semibold text-xs text-charcoal">${escapeHtml(entry.name)}</span>
-              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full ${badgeStyle}">${escapeHtml(entry.attend)}</span>
-            </div>
-            <span class="text-[10px] text-stone-400">${escapeHtml(entry.date)}</span>
-          </div>
-          <p class="text-xs text-charcoal/85 leading-relaxed whitespace-pre-line">${escapeHtml(entry.message)}</p>
-        `;
-        list.appendChild(card);
-      });
-    }
-
-    function submitGuestbook(event) {
-      event.preventDefault();
-      const nameInput = document.getElementById('guestName');
-      const attendInput = document.getElementById('guestAttend');
-      const msgInput = document.getElementById('guestMessage');
-
-      if (!nameInput.value.trim() || !msgInput.value.trim()) return;
-
-      state.guestbook.unshift({
-        name: nameInput.value.trim(),
-        attend: attendInput.value,
-        message: msgInput.value.trim(),
-        date: '방금 전'
-      });
-
-      nameInput.value = '';
-      msgInput.value = '';
-      renderGuestbook();
-      showToast('소중한 축하 메시지가 등록되었습니다!');
-    }
-
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    // ==========================================
-    // 9. 아코디언, 편집 모달 & 미리보기 모드
-    // ==========================================
     function toggleAccordion(panelId, chevronId) {
       const panel = document.getElementById(panelId);
       const chevron = document.getElementById(chevronId);
@@ -1010,72 +535,8 @@
       chevron.classList.toggle('rotate-180');
     }
 
-    function openEditModal() {
-      document.getElementById('inputBabyName').value = state.babyName;
-      document.getElementById('inputBirthDate').value = state.birthDate;
-      document.getElementById('inputDadName').value = state.dadName;
-      document.getElementById('inputMomName').value = state.momName;
-      document.getElementById('inputGreeting').value = state.greeting;
-      document.getElementById('inputEventDate').value = state.eventDate;
-      document.getElementById('inputEventTime').value = state.eventTime;
-      document.getElementById('inputVenueName').value = state.venueName;
-      document.getElementById('inputVenueAddress').value = state.venueAddress;
-      document.getElementById('inputVenueTel').value = state.venueTel;
-      document.getElementById('inputSubwayInfo').value = state.subwayInfo;
-      document.getElementById('inputParkingInfo').value = state.parkingInfo;
-      document.getElementById('inputDadAccount').value = state.dadAccount;
-      document.getElementById('inputMomAccount').value = state.momAccount;
-
-      document.getElementById('editModal').classList.remove('hidden');
-    }
-
-    function closeEditModal() {
-      document.getElementById('editModal').classList.add('hidden');
-      showToast('초대장 내용이 반영되었습니다.');
-    }
-
-    function syncFormToCard() {
-      state.babyName = document.getElementById('inputBabyName').value || '우리 아기';
-      state.birthDate = document.getElementById('inputBirthDate').value;
-      state.dadName = document.getElementById('inputDadName').value;
-      state.momName = document.getElementById('inputMomName').value;
-      state.greeting = document.getElementById('inputGreeting').value;
-      state.eventDate = document.getElementById('inputEventDate').value || '2027-01-09';
-      state.eventTime = document.getElementById('inputEventTime').value;
-      state.venueName = document.getElementById('inputVenueName').value;
-      state.venueAddress = document.getElementById('inputVenueAddress').value;
-      state.venueTel = document.getElementById('inputVenueTel').value;
-      state.subwayInfo = document.getElementById('inputSubwayInfo').value;
-      state.parkingInfo = document.getElementById('inputParkingInfo').value;
-      state.dadAccount = document.getElementById('inputDadAccount').value;
-      state.momAccount = document.getElementById('inputMomAccount').value;
-
-      updateAllViews();
-    }
-
-    function togglePreviewMode() {
-      state.isPreviewMode = !state.isPreviewMode;
-      const editBar = document.getElementById('floatingEditBar');
-      const topBanner = document.getElementById('topPreviewBanner');
-      const editBadges = document.querySelectorAll('.edit-only-ui');
-
-      if (state.isPreviewMode) {
-        editBar.classList.add('hidden');
-        topBanner.classList.remove('hidden');
-        editBadges.forEach((el) => el.classList.add('hidden'));
-        showToast('하객에게 보여지는 미리보기 화면입니다.');
-      } else {
-        editBar.classList.remove('hidden');
-        topBanner.classList.add('hidden');
-        editBadges.forEach((el) => el.classList.remove('hidden'));
-      }
-    }
-
-    // 초기 실행
     window.addEventListener('DOMContentLoaded', () => {
-      updateAllViews();
-      renderDoljabi();
-      renderGuestbook();
+      renderInvitation();
     });
   </script>
 </body>
