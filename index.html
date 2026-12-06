@@ -138,11 +138,11 @@
           alt="아기 대표 사진"
           class="w-full h-full object-cover rounded-t-full transition duration-500 group-hover:scale-105"
         />
-        <!-- 사진 변경 빠른 버튼 (편집 모드용) -->
-        <label for="heroPhotoInput" class="edit-only-ui cursor-pointer absolute bottom-3 right-3 bg-white/90 backdrop-blur text-charcoal text-[11px] font-medium px-2.5 py-1.5 rounded-full shadow border border-stone-200 hover:bg-gold hover:text-white transition flex items-center gap-1">
+        <!-- 사진 변경 빠른 버튼 (비밀번호 보호) -->
+        <button type="button" onclick="triggerProtectedPhotoInput('heroPhotoInput')" class="edit-only-ui cursor-pointer absolute bottom-3 right-3 bg-white/90 backdrop-blur text-charcoal text-[11px] font-medium px-2.5 py-1.5 rounded-full shadow border border-stone-200 hover:bg-gold hover:text-white transition flex items-center gap-1">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span>대표사진</span>
-        </label>
+        </button>
         <input type="file" id="heroPhotoInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'heroCoverPhoto')" />
       </div>
 
@@ -201,7 +201,7 @@
       <div class="text-center mb-6">
         <span class="text-[11px] font-semibold tracking-[0.2em] text-sage uppercase">Gallery</span>
         <h2 class="font-serif text-xl font-semibold text-charcoal mt-1">도현이의 1년 기록</h2>
-        <p class="edit-only-ui text-xs text-warmGray mt-1.5">각 사진 우측 하단 아이콘을 눌러 아기 사진으로 변경할 수 있어요</p>
+        <p class="edit-only-ui text-xs text-warmGray mt-1.5">각 사진 우측 하단 아이콘을 눌러 아기 사진으로 변경할 수 있어요 (비밀번호 필요)</p>
       </div>
 
       <!-- 3장 성장 앨범 그리드 -->
@@ -217,9 +217,9 @@
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
           <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-xs">100일</span>
-          <label for="galleryInput1" class="edit-only-ui cursor-pointer absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow hover:bg-gold hover:text-white transition">
+          <button type="button" onclick="triggerProtectedPhotoInput('galleryInput1')" class="edit-only-ui cursor-pointer absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow hover:bg-gold hover:text-white transition">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-          </label>
+          </button>
           <input type="file" id="galleryInput1" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'galleryPhoto1')" />
         </div>
 
@@ -234,9 +234,9 @@
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
           <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-xs">200일</span>
-          <label for="galleryInput2" class="edit-only-ui cursor-pointer absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow hover:bg-gold hover:text-white transition">
+          <button type="button" onclick="triggerProtectedPhotoInput('galleryInput2')" class="edit-only-ui cursor-pointer absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow hover:bg-gold hover:text-white transition">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-          </label>
+          </button>
           <input type="file" id="galleryInput2" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'galleryPhoto2')" />
         </div>
 
@@ -251,9 +251,9 @@
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
           <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-xs">첫돌</span>
-          <label for="galleryInput3" class="edit-only-ui cursor-pointer absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow hover:bg-gold hover:text-white transition">
+          <button type="button" onclick="triggerProtectedPhotoInput('galleryInput3')" class="edit-only-ui cursor-pointer absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow hover:bg-gold hover:text-white transition">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-          </label>
+          </button>
           <input type="file" id="galleryInput3" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'galleryPhoto3')" />
         </div>
       </div>
@@ -464,13 +464,47 @@
 
   <!-- 플로팅 편집 컨트롤 바 (하단 고정, 미리보기 모드 시 숨김) -->
   <div id="floatingEditBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[440px] bg-charcoal/95 backdrop-blur-md text-cream px-3 py-2.5 rounded-full shadow-2xl border border-white/10 flex items-center justify-between gap-2">
-    <button onclick="openEditModal()" class="flex-1 py-2 px-4 rounded-full bg-gold hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition shadow">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+    <button onclick="requestEditModal()" class="flex-1 py-2 px-4 rounded-full bg-gold hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition shadow">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
       <span>초대장 내용 수정하기</span>
     </button>
     <button onclick="togglePreviewMode()" class="py-2 px-3.5 rounded-full bg-white/10 hover:bg-white/20 text-cream text-xs font-medium transition shrink-0" title="하객에게 보이는 화면만 보기">
       미리보기
     </button>
+  </div>
+
+  <!-- 비밀번호 인증 모달 -->
+  <div id="passwordModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream w-full max-w-[340px] rounded-3xl shadow-2xl p-6 border border-stone-200 animate-fade-up">
+      <div class="text-center mb-4">
+        <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center mx-auto mb-2.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <h3 class="font-serif text-base font-bold text-charcoal">관리자 비밀번호 확인</h3>
+        <p class="text-xs text-warmGray mt-1">내용 수정 및 사진 변경을 위해 비밀번호를 입력해 주세요</p>
+      </div>
+
+      <form onsubmit="submitPasswordCheck(event)" class="space-y-3">
+        <input
+          type="password"
+          id="adminPasswordInput"
+          inputmode="numeric"
+          maxlength="12"
+          required
+          placeholder="비밀번호 입력"
+          class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-center text-base tracking-widest focus:outline-none focus:border-gold"
+        />
+        <p id="passwordErrorMsg" class="hidden text-center text-xs text-rose-500 font-medium">비밀번호가 일치하지 않습니다.</p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closePasswordModal()" class="py-2.5 rounded-xl bg-sand hover:bg-stone-200 text-charcoal text-xs font-semibold transition">
+            취소
+          </button>
+          <button type="submit" class="py-2.5 rounded-xl bg-charcoal hover:bg-black text-cream text-xs font-semibold transition">
+            확인
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- 편집 모달 (Drawer / Modal) -->
@@ -595,8 +629,12 @@
 
   <script>
     // ==========================================
-    // 1. 초기 상태 데이터
+    // 1. 초기 상태 데이터 & 관리자 비밀번호 설정
     // ==========================================
+    const ADMIN_PASSWORD = '100522';
+    let isAdminUnlocked = false;
+    let pendingAdminAction = null;
+
     const state = {
       babyName: '김도현',
       birthDate: '2026. 01. 09 탄생',
@@ -629,7 +667,60 @@
     };
 
     // ==========================================
-    // 2. 유틸리티: 토스트 알림 & 클립보드 복사
+    // 2. 비밀번호 검증 및 잠금 해제 로직
+    // ==========================================
+    function requireAdminAuth(callback) {
+      if (isAdminUnlocked) {
+        callback();
+        return;
+      }
+      pendingAdminAction = callback;
+      const modal = document.getElementById('passwordModal');
+      const input = document.getElementById('adminPasswordInput');
+      const errMsg = document.getElementById('passwordErrorMsg');
+      input.value = '';
+      errMsg.classList.add('hidden');
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closePasswordModal() {
+      document.getElementById('passwordModal').classList.add('hidden');
+      pendingAdminAction = null;
+    }
+
+    function submitPasswordCheck(event) {
+      event.preventDefault();
+      const input = document.getElementById('adminPasswordInput');
+      const errMsg = document.getElementById('passwordErrorMsg');
+
+      if (input.value === ADMIN_PASSWORD) {
+        isAdminUnlocked = true;
+        const action = pendingAdminAction;
+        closePasswordModal();
+        showToast('인증되었습니다.');
+        if (typeof action === 'function') action();
+      } else {
+        errMsg.classList.remove('hidden');
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function requestEditModal() {
+      requireAdminAuth(() => {
+        openEditModal();
+      });
+    }
+
+    function triggerProtectedPhotoInput(inputId) {
+      requireAdminAuth(() => {
+        document.getElementById(inputId).click();
+      });
+    }
+
+    // ==========================================
+    // 3. 유틸리티: 토스트 알림 & 클립보드 복사
     // ==========================================
     function showToast(message) {
       const container = document.getElementById('toastContainer');
@@ -670,7 +761,7 @@
     }
 
     // ==========================================
-    // 3. 날짜 포맷팅 & D-Day & 달력 렌더링
+    // 4. 날짜 포맷팅 & D-Day & 달력 렌더링
     // ==========================================
     function formatKoreanDate(dateStr, timeStr) {
       if (!dateStr) return '';
@@ -733,7 +824,7 @@
     }
 
     // ==========================================
-    // 4. UI 동기화 (상태 -> 화면 반영)
+    // 5. UI 동기화 (상태 -> 화면 반영)
     // ==========================================
     function updateAllViews() {
       document.getElementById('displayBabyName').textContent = state.babyName;
@@ -765,9 +856,10 @@
     }
 
     // ==========================================
-    // 5. 사진 업로드 (FileReader) & 라이트박스
+    // 6. 사진 업로드 (FileReader) & 라이트박스
     // ==========================================
     function handlePhotoUpload(event, targetImgId) {
+      if (!isAdminUnlocked) return;
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -789,7 +881,7 @@
     }
 
     // ==========================================
-    // 6. 돌잡이 투표 인터랙션
+    // 7. 돌잡이 투표 인터랙션
     // ==========================================
     function renderDoljabi() {
       const container = document.getElementById('doljabiList');
@@ -854,7 +946,7 @@
     }
 
     // ==========================================
-    // 7. 방명록 및 참석 여부
+    // 8. 방명록 및 참석 여부
     // ==========================================
     function renderGuestbook() {
       const list = document.getElementById('guestbookList');
@@ -909,7 +1001,7 @@
     }
 
     // ==========================================
-    // 8. 아코디언, 편집 모달 & 미리보기 모드
+    // 9. 아코디언, 편집 모달 & 미리보기 모드
     // ==========================================
     function toggleAccordion(panelId, chevronId) {
       const panel = document.getElementById(panelId);
