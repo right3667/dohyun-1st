@@ -62,7 +62,7 @@
 <body class="min-h-screen flex flex-col items-center justify-start py-0 sm:py-6 selection:bg-goldLight selection:text-charcoal">
 
   <!-- 메인 모바일 초대장 컨테이너 (최대 너비 480px) -->
-  <main class="invitation-card w-full max-w-[480px] min-h-screen sm:rounded-[32px] overflow-hidden relative pb-12 border border-stone-200/70">
+  <main class="invitation-card w-full max-w-[480px] min-h-screen sm:rounded-[32px] overflow-hidden relative pb-10 border border-stone-200/70">
 
     <!-- 1. 커버 / 히어로 섹션 -->
     <section class="relative px-6 pt-12 pb-10 text-center bg-gradient-to-b from-[#F7F2E9] via-[#FDFBF7] to-[#FDFBF7] overflow-hidden">
@@ -297,57 +297,9 @@
       </div>
     </section>
 
-    <!-- 6. 마음 전하실 곳 (계좌번호 아코디언) -->
-    <section class="px-6 py-10">
-      <div class="text-center mb-5">
-        <span class="text-[11px] font-semibold tracking-[0.2em] text-sage uppercase">Heartfelt Gift</span>
-        <h2 class="font-serif text-xl font-semibold text-charcoal mt-1">마음 전하실 곳</h2>
-        <p class="text-xs text-warmGray mt-1.5 leading-relaxed">
-          참석이 어려우신 분들을 위해 기재하였습니다.<br/>축하해 주시는 따뜻한 마음만으로도 깊이 감사드립니다.
-        </p>
-      </div>
-
-      <div class="rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-xs">
-        <button type="button" onclick="toggleAccordion('accountPanel', 'accountChevron')" class="w-full px-5 py-4 flex items-center justify-between text-left bg-sand/40 hover:bg-sand/70 transition">
-          <span class="font-serif text-sm font-semibold text-charcoal">아빠 · 엄마 계좌번호 보기</span>
-          <svg id="accountChevron" class="w-4 h-4 text-warmGray transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-
-        <div id="accountPanel" class="hidden divide-y divide-stone-100 px-5">
-          <!-- 아빠 계좌 -->
-          <div class="py-4 flex items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-medium text-sageDark bg-sage/15 px-2 py-0.5 rounded">아빠 계좌</span>
-              <p id="displayDadAccount" class="text-sm font-medium text-charcoal mt-1.5">국민 123401-04-567890 (김의종)</p>
-            </div>
-            <button onclick="copyTextById('displayDadAccount', '아빠 계좌번호가 복사되었습니다.')" class="px-3 py-1.5 rounded-xl bg-sand hover:bg-goldLight/60 text-xs font-medium text-charcoal shrink-0 transition">
-              복사
-            </button>
-          </div>
-          <!-- 엄마 계좌 -->
-          <div class="py-4 flex items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-medium text-amber-800 bg-gold/15 px-2 py-0.5 rounded">엄마 계좌</span>
-              <p id="displayMomAccount" class="text-sm font-medium text-charcoal mt-1.5">신한 110-456-789012 (강슬기)</p>
-            </div>
-            <button onclick="copyTextById('displayMomAccount', '엄마 계좌번호가 복사되었습니다.')" class="px-3 py-1.5 rounded-xl bg-sand hover:bg-goldLight/60 text-xs font-medium text-charcoal shrink-0 transition">
-              복사
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. 하단 공유 & 푸터 -->
-    <footer class="px-6 pt-4 pb-8 text-center">
-      <button onclick="shareInvitation()" class="w-full py-3.5 rounded-2xl bg-charcoal hover:bg-black text-cream text-sm font-medium shadow-md flex items-center justify-center gap-2 transition">
-        <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-        <span>초대장 문구 & 링크 복사하기</span>
-      </button>
-
-      <p class="font-serif text-xs text-warmGray mt-6">
+    <!-- 6. 푸터 -->
+    <footer class="px-6 pt-8 pb-6 text-center">
+      <p class="font-serif text-xs text-warmGray">
         소중한 발걸음으로 함께해 주셔서 감사합니다.
       </p>
     </footer>
@@ -380,13 +332,11 @@
       venueAddress: '경기도 의왕시 양지편로 39-18',
       venueTel: 'Tel. 031-424-7200',
       subwayInfo: '4호선 인덕원역 2번 출구에서 택시 약 7분 (포일숲속마을 방면)',
-      parkingInfo: "매장 전용 주차장 이용 가능 (내비게이션에 '뜰안채2한정식' 또는 '양지편로 39-18' 검색)",
-      dadAccount: '국민 123401-04-567890 (김의종)',
-      momAccount: '신한 110-456-789012 (강슬기)'
+      parkingInfo: "매장 전용 주차장 이용 가능 (내비게이션에 '뜰안채2한정식' 또는 '양지편로 39-18' 검색)"
     };
 
     // ==========================================
-    // 2. 유틸리티: 토스트 알림 & 클립보드 복사
+    // 2. 유틸리티: 토스트 알림 & 주소 복사
     // ==========================================
     function showToast(message) {
       const container = document.getElementById('toastContainer');
@@ -411,19 +361,8 @@
       document.body.removeChild(tempInput);
     }
 
-    function copyTextById(elementId, successMsg) {
-      const text = document.getElementById(elementId).innerText;
-      copyRawText(text, successMsg);
-    }
-
     function copyAddress() {
       copyRawText(invitationData.venueAddress, '주소가 클립보드에 복사되었습니다.');
-    }
-
-    function shareInvitation() {
-      const formattedDate = formatKoreanDate(invitationData.eventDate, invitationData.eventTime);
-      const shareText = `[${invitationData.babyName} 첫돌 초대장]\n소중한 분들을 모시고 ${invitationData.babyName}의 첫 생일을 함께 축하하고자 합니다.\n\n• 일시: ${formattedDate}\n• 장소: ${invitationData.venueName}\n• 주소: ${invitationData.venueAddress}\n\n초대장 링크: ${window.location.href}`;
-      copyRawText(shareText, '초대장 안내 문구와 링크가 복사되었습니다!');
     }
 
     // ==========================================
@@ -488,7 +427,7 @@
     }
 
     // ==========================================
-    // 4. 화면 렌더링 & 라이트박스 & 아코디언
+    // 4. 화면 렌더링 & 라이트박스
     // ==========================================
     function renderInvitation() {
       document.getElementById('displayBabyName').textContent = invitationData.babyName;
@@ -508,9 +447,6 @@
       document.getElementById('displaySubwayInfo').textContent = invitationData.subwayInfo;
       document.getElementById('displayParkingInfo').textContent = invitationData.parkingInfo;
 
-      document.getElementById('displayDadAccount').textContent = invitationData.dadAccount;
-      document.getElementById('displayMomAccount').textContent = invitationData.momAccount;
-
       const addressQuery = encodeURIComponent(invitationData.venueAddress || invitationData.venueName);
       document.getElementById('naverMapLink').href = `https://map.naver.com/p/search/${addressQuery}`;
       document.getElementById('kakaoMapLink').href = `https://map.kakao.com/link/search/${addressQuery}`;
@@ -526,13 +462,6 @@
 
     function closeLightbox() {
       document.getElementById('lightboxModal').classList.add('hidden');
-    }
-
-    function toggleAccordion(panelId, chevronId) {
-      const panel = document.getElementById(panelId);
-      const chevron = document.getElementById(chevronId);
-      panel.classList.toggle('hidden');
-      chevron.classList.toggle('rotate-180');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
