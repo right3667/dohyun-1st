@@ -349,66 +349,66 @@
         <span class="text-[11px] font-semibold tracking-[0.2em] text-sage uppercase">Seasons</span>
         <h2 class="font-serif text-xl font-semibold text-charcoal mt-1">도현이의 사계절</h2>
         <p class="text-xs text-warmGray mt-1.5">사계절을 한 바퀴 돌아, 다시 겨울에 첫돌을 맞았어요</p>
-        <p class="text-[11px] text-stone-400 mt-0.5">사진을 터치하면 크게 볼 수 있어요</p>
+        <p class="text-[11px] text-stone-400 mt-0.5">옆으로 넘겨 보세요 →</p>
       </div>
-      <!-- 계절 4개를 한 줄에 나란히 (계절마다 사진 2장 위아래) -->
-      <div class="grid grid-cols-4 gap-2" data-lightbox-group>
-        <!-- 봄 -->
-        <div class="flex flex-col gap-2">
-          <div class="text-center">
-            <p class="font-serif text-base font-semibold text-charcoal leading-tight">봄</p>
-            <p class="text-[9px] font-semibold tracking-[0.15em] uppercase text-rose-400">Spring</p>
-            <div class="mx-auto mt-1 h-0.5 w-5 rounded-full bg-rose-300"></div>
+      <!-- 옆으로 넘기는 사계절 사진 (봄 → 여름 → 가을 → 겨울) -->
+      <div data-lightbox-group class="flex gap-3 overflow-x-auto snap-x snap-mandatory -mx-5 px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden scroll-px-6">
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/s-spring-1.jpg" alt="도현이의 봄 - 벚꽃이 신기해요" loading="lazy" data-caption="봄 · 벚꽃이 신기해요" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
+            <span class="absolute top-2 left-2 text-[11px] font-semibold text-white px-2 py-0.5 rounded-full bg-rose-400/85 backdrop-blur-sm">봄</span>
           </div>
-            <div class="aspect-[3/4] rounded-xl overflow-hidden bg-sand border border-stone-200 shadow-sm group">
-              <img src="images/web/s-spring-1.jpg" alt="도현이의 봄 - 벚꽃이 신기해요" loading="lazy" data-caption="봄 · 벚꽃이 신기해요" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105" />
-            </div>
-            <div class="aspect-[3/4] rounded-xl overflow-hidden bg-sand border border-stone-200 shadow-sm group">
-              <img src="images/web/s-spring-2.jpg" alt="도현이의 봄 - 철쭉 앞에서 찰칵" loading="lazy" data-caption="봄 · 철쭉 앞에서 찰칵" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105" />
-            </div>
-        </div>
-        <!-- 여름 -->
-        <div class="flex flex-col gap-2">
-          <div class="text-center">
-            <p class="font-serif text-base font-semibold text-charcoal leading-tight">여름</p>
-            <p class="text-[9px] font-semibold tracking-[0.15em] uppercase text-sky-600">Summer</p>
-            <div class="mx-auto mt-1 h-0.5 w-5 rounded-full bg-sky-300"></div>
+          <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">벚꽃이 신기해요</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/s-spring-2.jpg" alt="도현이의 봄 - 철쭉 앞에서 찰칵" loading="lazy" data-caption="봄 · 철쭉 앞에서 찰칵" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
+            <span class="absolute top-2 left-2 text-[11px] font-semibold text-white px-2 py-0.5 rounded-full bg-rose-400/85 backdrop-blur-sm">봄</span>
           </div>
-            <div class="aspect-[3/4] rounded-xl overflow-hidden bg-sand border border-stone-200 shadow-sm group">
-              <img src="images/web/s-summer-1.jpg" alt="도현이의 여름 - 수국 사이 빨간 모자" loading="lazy" data-caption="여름 · 수국 사이 빨간 모자" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105" />
-            </div>
-            <div class="aspect-[3/4] rounded-xl overflow-hidden bg-sand border border-stone-200 shadow-sm group">
-              <img src="images/web/s-summer-2.jpg" alt="도현이의 여름 - 높이높이 산 구경" loading="lazy" data-caption="여름 · 높이높이 산 구경" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105" />
-            </div>
-        </div>
-        <!-- 가을 -->
-        <div class="flex flex-col gap-2">
-          <div class="text-center">
-            <p class="font-serif text-base font-semibold text-charcoal leading-tight">가을</p>
-            <p class="text-[9px] font-semibold tracking-[0.15em] uppercase text-amber-700">Autumn</p>
-            <div class="mx-auto mt-1 h-0.5 w-5 rounded-full bg-amber-400"></div>
+          <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">철쭉 앞에서 찰칵</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/s-summer-1.jpg" alt="도현이의 여름 - 수국 사이 빨간 모자" loading="lazy" data-caption="여름 · 수국 사이 빨간 모자" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
+            <span class="absolute top-2 left-2 text-[11px] font-semibold text-white px-2 py-0.5 rounded-full bg-sky-500/85 backdrop-blur-sm">여름</span>
           </div>
-            <div class="aspect-[3/4] rounded-xl overflow-hidden bg-sand border border-stone-200 shadow-sm group">
-              <img src="images/web/s-autumn-1.jpg" alt="도현이의 가을 - 허수아비랑 가을 들판" loading="lazy" data-caption="가을 · 허수아비랑 가을 들판" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105" />
-            </div>
-            <div class="aspect-[3/4] rounded-xl overflow-hidden bg-sand border border-stone-200 shadow-sm group">
-              <img src="images/web/s-autumn-2.jpg" alt="도현이의 가을 - 단풍 숲 친구들" loading="lazy" data-caption="가을 · 단풍 숲 친구들" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105" />
-            </div>
-        </div>
-        <!-- 겨울 -->
-        <div class="flex flex-col gap-2">
-          <div class="text-center">
-            <p class="font-serif text-base font-semibold text-charcoal leading-tight">겨울</p>
-            <p class="text-[9px] font-semibold tracking-[0.15em] uppercase text-slate-500">Winter</p>
-            <div class="mx-auto mt-1 h-0.5 w-5 rounded-full bg-slate-300"></div>
+          <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">수국 사이 빨간 모자</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/s-summer-2.jpg" alt="도현이의 여름 - 높이높이 산 구경" loading="lazy" data-caption="여름 · 높이높이 산 구경" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
+            <span class="absolute top-2 left-2 text-[11px] font-semibold text-white px-2 py-0.5 rounded-full bg-sky-500/85 backdrop-blur-sm">여름</span>
           </div>
-            <div class="aspect-[3/4] rounded-xl overflow-hidden bg-sand border border-stone-200 shadow-sm group">
-              <img src="images/web/s-winter-1.jpg" alt="도현이의 겨울 - 포근한 유모차 산책" loading="lazy" data-caption="겨울 · 포근한 유모차 산책" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105" />
-            </div>
-            <div class="aspect-[3/4] rounded-xl overflow-hidden bg-sand border border-stone-200 shadow-sm group">
-              <img src="images/web/s-winter-2.jpg" alt="도현이의 겨울 - 반짝반짝 크리스마스" loading="lazy" data-caption="겨울 · 반짝반짝 크리스마스" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105" />
-            </div>
-        </div>
+          <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">높이높이 산 구경</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/s-autumn-1.jpg" alt="도현이의 가을 - 허수아비랑 가을 들판" loading="lazy" data-caption="가을 · 허수아비랑 가을 들판" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
+            <span class="absolute top-2 left-2 text-[11px] font-semibold text-white px-2 py-0.5 rounded-full bg-amber-600/85 backdrop-blur-sm">가을</span>
+          </div>
+          <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">허수아비랑 가을 들판</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/s-autumn-2.jpg" alt="도현이의 가을 - 단풍 숲 친구들" loading="lazy" data-caption="가을 · 단풍 숲 친구들" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
+            <span class="absolute top-2 left-2 text-[11px] font-semibold text-white px-2 py-0.5 rounded-full bg-amber-600/85 backdrop-blur-sm">가을</span>
+          </div>
+          <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">단풍 숲 친구들</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/s-winter-1.jpg" alt="도현이의 겨울 - 포근한 유모차 산책" loading="lazy" data-caption="겨울 · 포근한 유모차 산책" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
+            <span class="absolute top-2 left-2 text-[11px] font-semibold text-white px-2 py-0.5 rounded-full bg-slate-500/85 backdrop-blur-sm">겨울</span>
+          </div>
+          <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">포근한 유모차 산책</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/s-winter-2.jpg" alt="도현이의 겨울 - 반짝반짝 크리스마스" loading="lazy" data-caption="겨울 · 반짝반짝 크리스마스" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
+            <span class="absolute top-2 left-2 text-[11px] font-semibold text-white px-2 py-0.5 rounded-full bg-slate-500/85 backdrop-blur-sm">겨울</span>
+          </div>
+          <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">반짝반짝 크리스마스</figcaption>
+        </figure>
       </div>
     </section>
 
