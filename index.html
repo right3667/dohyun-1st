@@ -19,7 +19,7 @@
   <!-- Google Fonts: Noto Serif KR & Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -37,6 +37,7 @@
           fontFamily: {
             serif: ['"Noto Serif KR"', 'serif'],
             sans: ['"Noto Sans KR"', 'sans-serif'],
+            cute: ['Jua', '"Noto Sans KR"', 'sans-serif'],
           }
         }
       }
@@ -188,7 +189,7 @@
             onclick="openLightbox(this.src, '세상에 온 지 10일')"
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
-          <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">10일</span>
+          <span class="absolute bottom-2 left-2 font-cute text-xs bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">10일</span>
         </div>
 
         <!-- 사진 2 -->
@@ -201,7 +202,7 @@
             onclick="openLightbox(this.src, '토끼 같은 50일')"
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
-          <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">50일</span>
+          <span class="absolute bottom-2 left-2 font-cute text-xs bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">50일</span>
         </div>
 
         <!-- 사진 3 -->
@@ -214,7 +215,7 @@
             onclick="openLightbox(this.src, '백일의 기적')"
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
-          <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">100일</span>
+          <span class="absolute bottom-2 left-2 font-cute text-xs bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">100일</span>
         </div>
 
         <!-- 사진 4 -->
@@ -227,7 +228,7 @@
             onclick="openLightbox(this.src, '반짝이는 200일')"
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
-          <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">200일</span>
+          <span class="absolute bottom-2 left-2 font-cute text-xs bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">200일</span>
         </div>
 
         <!-- 사진 5 -->
@@ -240,7 +241,7 @@
             onclick="openLightbox(this.src, '의젓한 300일')"
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
-          <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">300일</span>
+          <span class="absolute bottom-2 left-2 font-cute text-xs bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">300일</span>
         </div>
 
         <!-- 사진 6 -->
@@ -253,9 +254,92 @@
             onclick="openLightbox(this.src, '가족과 함께')"
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
-          <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">300일</span>
+          <span class="absolute bottom-2 left-2 font-cute text-xs bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">300일</span>
         </div>
 
+      </div>
+    </section>
+
+    <!-- 3-1. 첫 순간들 (옆으로 넘기는 사진 모음) -->
+    <section class="py-9">
+      <div class="text-center mb-5 px-6">
+        <span class="text-[11px] font-semibold tracking-[0.2em] text-sage uppercase">Moments</span>
+        <h2 class="font-serif text-xl font-semibold text-charcoal mt-1">도현이의 처음들</h2>
+        <p class="font-cute text-sm text-warmGray mt-1.5">옆으로 넘겨 보세요 →</p>
+      </div>
+      <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden scroll-px-6">
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/m01-4months.jpg" alt="도현이 4개월" loading="lazy" onclick="openLightbox(this.src, '쑥쑥 자란 4개월')" class="w-full h-full object-cover cursor-pointer" />
+          </div>
+          <figcaption class="font-cute text-sm text-sageDark text-center mt-1.5">쑥쑥 자란 4개월</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/m02-hands.jpg" alt="도현이 손구경" loading="lazy" onclick="openLightbox(this.src, '내 손이 신기해')" class="w-full h-full object-cover cursor-pointer" />
+          </div>
+          <figcaption class="font-cute text-sm text-sageDark text-center mt-1.5">내 손이 신기해</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/m03-rollover.jpg" alt="도현이 뒤집기" loading="lazy" onclick="openLightbox(this.src, '영차! 첫 뒤집기')" class="w-full h-full object-cover cursor-pointer" />
+          </div>
+          <figcaption class="font-cute text-sm text-sageDark text-center mt-1.5">영차! 첫 뒤집기</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/m04-crawl.jpg" alt="도현이 훈련중" loading="lazy" onclick="openLightbox(this.src, '기어가기 훈련중')" class="w-full h-full object-cover cursor-pointer" />
+          </div>
+          <figcaption class="font-cute text-sm text-sageDark text-center mt-1.5">기어가기 훈련중</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/m05-sit.jpg" alt="도현이 앉기" loading="lazy" onclick="openLightbox(this.src, '혼자서도 앉아요')" class="w-full h-full object-cover cursor-pointer" />
+          </div>
+          <figcaption class="font-cute text-sm text-sageDark text-center mt-1.5">혼자서도 앉아요</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/m06-babyfood.jpg" alt="도현이 이유식 먹기" loading="lazy" onclick="openLightbox(this.src, '냠냠 이유식')" class="w-full h-full object-cover cursor-pointer" />
+          </div>
+          <figcaption class="font-cute text-sm text-sageDark text-center mt-1.5">냠냠 이유식</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/m07-stand.jpg" alt="도현이 잡고 서기" loading="lazy" onclick="openLightbox(this.src, '잡고 일어섰어요')" class="w-full h-full object-cover cursor-pointer" />
+          </div>
+          <figcaption class="font-cute text-sm text-sageDark text-center mt-1.5">잡고 일어섰어요</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/d01-tummy.jpg" alt="도현이 엎드려 놀기" loading="lazy" onclick="openLightbox(this.src, '엎드려서 놀아요')" class="w-full h-full object-cover cursor-pointer" />
+          </div>
+          <figcaption class="font-cute text-sm text-sageDark text-center mt-1.5">엎드려서 놀아요</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/d02-cafe.jpg" alt="도현이 카페 나들이" loading="lazy" onclick="openLightbox(this.src, '첫 카페 나들이')" class="w-full h-full object-cover cursor-pointer" />
+          </div>
+          <figcaption class="font-cute text-sm text-sageDark text-center mt-1.5">첫 카페 나들이</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/d03-squirrel.jpg" alt="도현이 다람쥐 변신" loading="lazy" onclick="openLightbox(this.src, '다람쥐 도현이')" class="w-full h-full object-cover cursor-pointer" />
+          </div>
+          <figcaption class="font-cute text-sm text-sageDark text-center mt-1.5">다람쥐 도현이</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/d04-giraffe.jpg" alt="도현이 기린 친구" loading="lazy" onclick="openLightbox(this.src, '기린 친구랑 같이')" class="w-full h-full object-cover cursor-pointer" />
+          </div>
+          <figcaption class="font-cute text-sm text-sageDark text-center mt-1.5">기린 친구랑 같이</figcaption>
+        </figure>
+        <figure class="snap-start shrink-0 w-[42%]">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
+            <img src="images/web/d05-snack.jpg" alt="도현이 간식 타임" loading="lazy" onclick="openLightbox(this.src, '과일 간식 타임')" class="w-full h-full object-cover cursor-pointer" />
+          </div>
+          <figcaption class="font-cute text-sm text-sageDark text-center mt-1.5">과일 간식 타임</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -386,7 +470,7 @@
   <!-- 사진 크게 보기 라이트박스 -->
   <div id="lightboxModal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex flex-col items-center justify-center p-4">
     <img id="lightboxImg" src="" alt="확대 사진" class="max-w-full max-h-[75vh] rounded-2xl shadow-2xl object-contain" />
-    <p id="lightboxCaption" class="text-white/90 font-serif text-sm mt-3"></p>
+    <p id="lightboxCaption" class="text-white/95 font-cute text-lg mt-3"></p>
     <span class="text-white/50 text-xs mt-1">화면을 터치하면 닫힙니다</span>
   </div>
 
