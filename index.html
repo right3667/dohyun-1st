@@ -487,6 +487,15 @@
     <span id="lightboxCounter" class="text-white/50 text-xs mt-1"></span>
   </div>
 
+  <!-- 배경 음악 (오르골 자장가) -->
+  <audio id="bgm" src="music/lullaby.m4a" loop preload="none"></audio>
+  <button type="button" id="bgmToggle" onclick="toggleBgm(event)" aria-label="배경 음악 켜기"
+    style="right: max(16px, calc(50% - 224px));"
+    class="fixed bottom-5 z-40 w-11 h-11 rounded-full bg-cream/90 border border-goldLight shadow-md text-gold flex items-center justify-center backdrop-blur-sm transition">
+    <svg id="bgmIconOn" class="w-5 h-5 hidden animate-[spin_4s_linear_infinite]" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+    <svg id="bgmIconOff" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg>
+  </button>
+
   <!-- 토스트 알림 컨테이너 -->
   <div id="toastContainer" class="fixed bottom-10 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
 
@@ -748,6 +757,46 @@
       touchStart = null;
       usedMultiTouch = false;
     });
+
+    // ==========================================
+    // 배경 음악: 휴대폰은 자동 재생을 막으므로, 화면을 처음 터치할 때 재생 시작
+    // 오른쪽 아래 버튼으로 끄고 켤 수 있고, 다른 앱으로 나가면 잠시 멈춤
+    // ==========================================
+    const bgm = document.getElementById('bgm');
+    bgm.volume = 0.6;
+    let bgmUserOff = false;   // 손님이 직접 끈 경우 다시 자동으로 켜지 않음
+    let bgmWasPlaying = false;
+
+    function updateBgmButton() {
+      const playing = !bgm.paused;
+      document.getElementById('bgmIconOn').classList.toggle('hidden', !playing);
+      document.getElementById('bgmIconOff').classList.toggle('hidden', playing);
+      document.getElementById('bgmToggle').setAttribute('aria-label', playing ? '배경 음악 끄기' : '배경 음악 켜기');
+    }
+
+    function playBgm() {
+      bgm.play().then(updateBgmButton).catch(updateBgmButton);
+    }
+
+    function toggleBgm(e) {
+      e.stopPropagation();
+      if (bgm.paused) { bgmUserOff = false; playBgm(); }
+      else { bgmUserOff = true; bgm.pause(); updateBgmButton(); }
+    }
+
+    function startBgmOnFirstTouch() {
+      document.removeEventListener('pointerdown', startBgmOnFirstTouch, true);
+      if (!bgmUserOff && bgm.paused) playBgm();
+    }
+    document.addEventListener('pointerdown', startBgmOnFirstTouch, true);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { bgmWasPlaying = !bgm.paused; bgm.pause(); }
+      else if (bgmWasPlaying && !bgmUserOff) playBgm();
+      updateBgmButton();
+    });
+    bgm.addEventListener('play', updateBgmButton);
+    bgm.addEventListener('pause', updateBgmButton);
 
     window.addEventListener('DOMContentLoaded', () => {
       renderInvitation();
