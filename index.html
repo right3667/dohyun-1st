@@ -123,6 +123,9 @@
         <p id="heroVenueSummary" class="text-sm text-warmGray mt-1">
           뜰안채2한정식 2층
         </p>
+        <p id="heroVenueAddress" class="text-xs text-stone-400 mt-0.5">
+          경기도 의왕시 양지편로 39-18
+        </p>
       </div>
     </section>
 
@@ -515,6 +518,7 @@
       document.getElementById('calendarFullDateText').textContent = fullDate;
 
       document.getElementById('heroVenueSummary').textContent = invitationData.venueName;
+      document.getElementById('heroVenueAddress').textContent = invitationData.venueAddress;
       document.getElementById('displayVenueName').textContent = invitationData.venueName;
       document.getElementById('displayVenueAddress').textContent = invitationData.venueAddress;
       document.getElementById('displayVenueTel').textContent = invitationData.venueTel;
