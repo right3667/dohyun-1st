@@ -266,7 +266,7 @@
         <h2 class="font-serif text-xl font-semibold text-charcoal mt-1">도현이의 하루하루</h2>
         <p class="text-xs text-warmGray mt-1.5">옆으로 넘겨 보세요 →</p>
       </div>
-      <div data-lightbox-group class="flex gap-3 overflow-x-auto snap-x snap-mandatory px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden scroll-px-6">
+      <div data-lightbox-group data-drag-scroll class="flex gap-3 overflow-x-auto snap-x snap-mandatory px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden scroll-px-6">
         <figure class="snap-start shrink-0 w-[42%]">
           <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
             <img src="images/web/m02-hands.jpg" alt="도현이 손구경" loading="lazy" data-caption="내 손이 신기해" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
@@ -352,7 +352,7 @@
         <p class="text-[11px] text-stone-400 mt-0.5">옆으로 넘겨 보세요 →</p>
       </div>
       <!-- 옆으로 넘기는 사계절 (계절마다 제목 + 사진 2장) -->
-      <div data-lightbox-group class="flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-5 px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden scroll-px-6">
+      <div data-lightbox-group data-drag-scroll class="flex gap-5 overflow-x-auto snap-x snap-mandatory -mx-5 px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden scroll-px-6">
         <!-- 봄 -->
         <div class="snap-start shrink-0 w-[86%]">
           <div class="flex items-center gap-3 mb-3">
@@ -906,6 +906,70 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       renderInvitation();
+    });
+
+    // ==========================================
+    // PC: 옆으로 넘기는 사진 목록을 마우스로 잡아끌어 넘기기
+    // (휴대폰 터치는 브라우저 기본 스와이프를 그대로 사용)
+    // ==========================================
+    document.querySelectorAll('[data-drag-scroll]').forEach(function (track) {
+      var startX = 0, startLeft = 0, lastX = 0, lastT = 0, velocity = 0;
+      var pressing = false, dragged = false, snapTimer = null;
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) track.style.cursor = 'grab';
+      track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+      track.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        pressing = true; dragged = false;
+        startX = lastX = e.clientX; startLeft = track.scrollLeft;
+        lastT = performance.now(); velocity = 0;
+        clearTimeout(snapTimer);
+      });
+
+      window.addEventListener('pointermove', function (e) {
+        if (!pressing) return;
+        var dx = e.clientX - startX;
+        if (!dragged && Math.abs(dx) > 5) {
+          dragged = true;
+          track.style.scrollSnapType = 'none';
+          track.style.scrollBehavior = 'auto';
+          track.style.cursor = 'grabbing';
+          document.body.style.userSelect = 'none';
+        }
+        if (!dragged) return;
+        var now = performance.now();
+        velocity = (e.clientX - lastX) / Math.max(1, now - lastT);
+        lastX = e.clientX; lastT = now;
+        track.scrollLeft = startLeft - dx;
+      });
+
+      window.addEventListener('pointerup', function () {
+        if (!pressing) return;
+        pressing = false;
+        if (!dragged) return;
+        track.style.cursor = 'grab';
+        document.body.style.userSelect = '';
+
+        // 가장 가까운 칸으로 부드럽게 맞추기 (휙 밀었으면 민 방향의 다음 칸으로)
+        var pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+        var base = track.getBoundingClientRect().left + pad - track.scrollLeft;
+        var cur = track.scrollLeft;
+        var positions = Array.prototype.map.call(track.children, function (el) {
+          return Math.max(0, Math.min(el.getBoundingClientRect().left - base, track.scrollWidth - track.clientWidth));
+        });
+        if (performance.now() - lastT > 100) velocity = 0;
+        var best = positions.reduce(function (a, b) { return Math.abs(b - cur) < Math.abs(a - cur) ? b : a; }, positions[0]);
+        if (velocity < -0.3) best = positions.filter(function (p) { return p > cur + 1; })[0] ?? best;
+        if (velocity > 0.3) best = positions.filter(function (p) { return p < cur - 1; }).pop() ?? best;
+        track.scrollTo({ left: best, behavior: 'smooth' });
+        snapTimer = setTimeout(function () { track.style.scrollSnapType = ''; track.style.scrollBehavior = ''; }, 500);
+      });
+
+      // 끌어서 넘긴 뒤 손을 뗄 때 사진이 크게 열리지 않도록 클릭 무시
+      track.addEventListener('click', function (e) {
+        if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
+      }, true);
     });
   </script>
 </body>
