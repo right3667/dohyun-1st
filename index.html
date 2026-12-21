@@ -110,7 +110,7 @@
           id="heroCoverPhoto"
           src="images/web/main.jpg"
           alt="아기 대표 사진"
-          onclick="openLightbox(this.src, invitationData.babyName)"
+          onclick="openLightbox(this, invitationData.babyName)"
           class="w-full h-full object-cover rounded-t-full cursor-pointer transition duration-500 group-hover:scale-105"
         />
       </div>
@@ -177,7 +177,7 @@
       </div>
 
       <!-- 성장 앨범 그리드 (3열 × 2줄). 사진은 images/web/ 폴더의 웹용 사진을 사용합니다 -->
-      <div class="grid grid-cols-3 gap-2.5">
+      <div class="grid grid-cols-3 gap-2.5" data-lightbox-group>
         <!-- 사진 1 -->
         <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm group">
           <img
@@ -185,7 +185,7 @@
             src="images/web/d+10.jpg"
             alt="도현이 10일 사진"
             loading="lazy"
-            onclick="openLightbox(this.src, '세상에 온 지 10일')"
+            data-caption="세상에 온 지 10일" onclick="openLightbox(this)"
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
           <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">10일</span>
@@ -198,7 +198,7 @@
             src="images/web/d+50.jpg"
             alt="도현이 50일 사진"
             loading="lazy"
-            onclick="openLightbox(this.src, '토끼 같은 50일')"
+            data-caption="토끼 같은 50일" onclick="openLightbox(this)"
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
           <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">50일</span>
@@ -211,7 +211,7 @@
             src="images/web/d+100.jpg"
             alt="도현이 100일 사진"
             loading="lazy"
-            onclick="openLightbox(this.src, '백일의 기적')"
+            data-caption="백일의 기적" onclick="openLightbox(this)"
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
           <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">100일</span>
@@ -224,7 +224,7 @@
             src="images/web/d+200.jpg"
             alt="도현이 200일 사진"
             loading="lazy"
-            onclick="openLightbox(this.src, '반짝이는 200일')"
+            data-caption="반짝이는 200일" onclick="openLightbox(this)"
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
           <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">200일</span>
@@ -237,7 +237,7 @@
             src="images/web/d+300.jpg"
             alt="도현이 300일 사진"
             loading="lazy"
-            onclick="openLightbox(this.src, '의젓한 300일')"
+            data-caption="의젓한 300일" onclick="openLightbox(this)"
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
           <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">300일</span>
@@ -250,7 +250,7 @@
             src="images/web/d+300_2.jpg"
             alt="도현이 300일 사진"
             loading="lazy"
-            onclick="openLightbox(this.src, '가족과 함께')"
+            data-caption="가족과 함께" onclick="openLightbox(this)"
             class="w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105"
           />
           <span class="absolute bottom-2 left-2 text-[10px] bg-black/45 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">300일</span>
@@ -266,76 +266,76 @@
         <h2 class="font-serif text-xl font-semibold text-charcoal mt-1">도현이의 처음들</h2>
         <p class="text-xs text-warmGray mt-1.5">옆으로 넘겨 보세요 →</p>
       </div>
-      <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden scroll-px-6">
+      <div data-lightbox-group class="flex gap-3 overflow-x-auto snap-x snap-mandatory px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden scroll-px-6">
         <figure class="snap-start shrink-0 w-[42%]">
           <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
-            <img src="images/web/m01-4months.jpg" alt="도현이 4개월" loading="lazy" onclick="openLightbox(this.src, '쑥쑥 자란 4개월')" class="w-full h-full object-cover cursor-pointer" />
+            <img src="images/web/m01-4months.jpg" alt="도현이 4개월" loading="lazy" data-caption="쑥쑥 자란 4개월" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
           </div>
           <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">쑥쑥 자란 4개월</figcaption>
         </figure>
         <figure class="snap-start shrink-0 w-[42%]">
           <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
-            <img src="images/web/m02-hands.jpg" alt="도현이 손구경" loading="lazy" onclick="openLightbox(this.src, '내 손이 신기해')" class="w-full h-full object-cover cursor-pointer" />
+            <img src="images/web/m02-hands.jpg" alt="도현이 손구경" loading="lazy" data-caption="내 손이 신기해" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
           </div>
           <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">내 손이 신기해</figcaption>
         </figure>
         <figure class="snap-start shrink-0 w-[42%]">
           <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
-            <img src="images/web/m03-rollover.jpg" alt="도현이 뒤집기" loading="lazy" onclick="openLightbox(this.src, '영차! 첫 뒤집기')" class="w-full h-full object-cover cursor-pointer" />
+            <img src="images/web/m03-rollover.jpg" alt="도현이 뒤집기" loading="lazy" data-caption="영차! 첫 뒤집기" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
           </div>
           <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">영차! 첫 뒤집기</figcaption>
         </figure>
         <figure class="snap-start shrink-0 w-[42%]">
           <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
-            <img src="images/web/m04-crawl.jpg" alt="도현이 훈련중" loading="lazy" onclick="openLightbox(this.src, '기어가기 훈련중')" class="w-full h-full object-cover cursor-pointer" />
+            <img src="images/web/m04-crawl.jpg" alt="도현이 훈련중" loading="lazy" data-caption="기어가기 훈련중" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
           </div>
           <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">기어가기 훈련중</figcaption>
         </figure>
         <figure class="snap-start shrink-0 w-[42%]">
           <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
-            <img src="images/web/m05-sit.jpg" alt="도현이 앉기" loading="lazy" onclick="openLightbox(this.src, '혼자서도 앉아요')" class="w-full h-full object-cover cursor-pointer" />
+            <img src="images/web/m05-sit.jpg" alt="도현이 앉기" loading="lazy" data-caption="혼자서도 앉아요" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
           </div>
           <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">혼자서도 앉아요</figcaption>
         </figure>
         <figure class="snap-start shrink-0 w-[42%]">
           <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
-            <img src="images/web/m06-babyfood.jpg" alt="도현이 이유식 먹기" loading="lazy" onclick="openLightbox(this.src, '냠냠 이유식')" class="w-full h-full object-cover cursor-pointer" />
+            <img src="images/web/m06-babyfood.jpg" alt="도현이 이유식 먹기" loading="lazy" data-caption="냠냠 이유식" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
           </div>
           <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">냠냠 이유식</figcaption>
         </figure>
         <figure class="snap-start shrink-0 w-[42%]">
           <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
-            <img src="images/web/m07-stand.jpg" alt="도현이 잡고 서기" loading="lazy" onclick="openLightbox(this.src, '잡고 일어섰어요')" class="w-full h-full object-cover cursor-pointer" />
+            <img src="images/web/m07-stand.jpg" alt="도현이 잡고 서기" loading="lazy" data-caption="잡고 일어섰어요" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
           </div>
           <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">잡고 일어섰어요</figcaption>
         </figure>
         <figure class="snap-start shrink-0 w-[42%]">
           <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
-            <img src="images/web/d01-tummy.jpg" alt="도현이 팔 괴기" loading="lazy" onclick="openLightbox(this.src, '팔 괴기')" class="w-full h-full object-cover cursor-pointer" />
+            <img src="images/web/d01-tummy.jpg" alt="도현이 팔 괴기" loading="lazy" data-caption="팔 괴기" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
           </div>
           <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">팔 괴기</figcaption>
         </figure>
         <figure class="snap-start shrink-0 w-[42%]">
           <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
-            <img src="images/web/d02-cafe.jpg" alt="도현이 우동 맛집" loading="lazy" onclick="openLightbox(this.src, '동네 우동 맛집에서')" class="w-full h-full object-cover cursor-pointer" />
+            <img src="images/web/d02-cafe.jpg" alt="도현이 우동 맛집" loading="lazy" data-caption="동네 우동 맛집에서" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
           </div>
           <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">동네 우동 맛집에서</figcaption>
         </figure>
         <figure class="snap-start shrink-0 w-[42%]">
           <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
-            <img src="images/web/d03-squirrel.jpg" alt="도현이 다람쥐 변신" loading="lazy" onclick="openLightbox(this.src, '다람쥐 도현이')" class="w-full h-full object-cover cursor-pointer" />
+            <img src="images/web/d03-squirrel.jpg" alt="도현이 다람쥐 변신" loading="lazy" data-caption="다람쥐 도현이" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
           </div>
           <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">다람쥐 도현이</figcaption>
         </figure>
         <figure class="snap-start shrink-0 w-[42%]">
           <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
-            <img src="images/web/d04-giraffe.jpg" alt="도현이 기린 친구" loading="lazy" onclick="openLightbox(this.src, '기린 친구랑 같이')" class="w-full h-full object-cover cursor-pointer" />
+            <img src="images/web/d04-giraffe.jpg" alt="도현이 기린 친구" loading="lazy" data-caption="기린 친구랑 같이" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
           </div>
           <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">기린 친구랑 같이</figcaption>
         </figure>
         <figure class="snap-start shrink-0 w-[42%]">
           <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-sand border border-stone-200 shadow-sm">
-            <img src="images/web/d05-snack.jpg" alt="도현이 방울무 치발기" loading="lazy" onclick="openLightbox(this.src, '방울무 치발기 냠냠')" class="w-full h-full object-cover cursor-pointer" />
+            <img src="images/web/d05-snack.jpg" alt="도현이 방울무 치발기" loading="lazy" data-caption="방울무 치발기 냠냠" onclick="openLightbox(this)" class="w-full h-full object-cover cursor-pointer" />
           </div>
           <figcaption class="font-serif text-xs text-charcoal/80 text-center mt-1.5">방울무 치발기 냠냠</figcaption>
         </figure>
@@ -467,10 +467,21 @@
   </main>
 
   <!-- 사진 크게 보기 라이트박스 -->
-  <div id="lightboxModal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex flex-col items-center justify-center p-4">
+  <div id="lightboxModal" onclick="if (event.target === this) closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 select-none">
+    <!-- 닫기 버튼 -->
+    <button type="button" onclick="closeLightbox()" aria-label="닫기" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <!-- 이전 / 다음 버튼 -->
+    <button type="button" id="lightboxPrev" onclick="moveLightbox(-1)" aria-label="이전 사진" class="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button type="button" id="lightboxNext" onclick="moveLightbox(1)" aria-label="다음 사진" class="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
     <img id="lightboxImg" src="" alt="확대 사진" class="max-w-full max-h-[75vh] rounded-2xl shadow-2xl object-contain" />
     <p id="lightboxCaption" class="text-white/90 font-serif text-sm mt-3"></p>
-    <span class="text-white/50 text-xs mt-1">화면을 터치하면 닫힙니다</span>
+    <span id="lightboxCounter" class="text-white/50 text-xs mt-1"></span>
   </div>
 
   <!-- 토스트 알림 컨테이너 -->
@@ -616,19 +627,63 @@
       renderCalendar(invitationData.eventDate);
     }
 
-    function openLightbox(src, caption) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxCaption').textContent = caption;
+    // 사진 크게 보기: 같은 묶음(data-lightbox-group) 안에서 이전/다음으로 이동
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+
+    function openLightbox(img, caption) {
+      const group = img.closest('[data-lightbox-group]');
+      lightboxItems = group
+        ? Array.from(group.querySelectorAll('img[data-caption]')).map(el => ({ src: el.src, caption: el.dataset.caption }))
+        : [{ src: img.src, caption: caption || img.dataset.caption || '' }];
+      lightboxIndex = Math.max(0, lightboxItems.findIndex(item => item.src === img.src));
+      showLightboxItem();
       document.getElementById('lightboxModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function showLightboxItem() {
+      const item = lightboxItems[lightboxIndex];
+      const many = lightboxItems.length > 1;
+      document.getElementById('lightboxImg').src = item.src;
+      document.getElementById('lightboxCaption').textContent = item.caption;
+      document.getElementById('lightboxCounter').textContent = many ? `${lightboxIndex + 1} / ${lightboxItems.length}` : '';
+      document.getElementById('lightboxPrev').classList.toggle('hidden', !many);
+      document.getElementById('lightboxNext').classList.toggle('hidden', !many);
+    }
+
+    function moveLightbox(step) {
+      if (lightboxItems.length < 2) return;
+      lightboxIndex = (lightboxIndex + step + lightboxItems.length) % lightboxItems.length;
+      showLightboxItem();
     }
 
     function closeLightbox() {
       document.getElementById('lightboxModal').classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
-    // ESC 키로 사진 확대 화면 닫기
+    function isLightboxOpen() {
+      return !document.getElementById('lightboxModal').classList.contains('hidden');
+    }
+
+    // 키보드: ESC 닫기, ←/→ 이동
     document.addEventListener('keydown', (e) => {
+      if (!isLightboxOpen()) return;
       if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') moveLightbox(-1);
+      if (e.key === 'ArrowRight') moveLightbox(1);
+    });
+
+    // 휴대폰: 좌우로 밀어서 이동
+    let touchStartX = null;
+    const lightboxModal = document.getElementById('lightboxModal');
+    lightboxModal.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    lightboxModal.addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 50) moveLightbox(dx < 0 ? 1 : -1);
     });
 
     window.addEventListener('DOMContentLoaded', () => {
