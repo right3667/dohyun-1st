@@ -274,10 +274,21 @@
 
           <!-- 지도 2사 버튼 (네이버지도 / 카카오맵) -->
           <div class="grid grid-cols-2 gap-2.5 mt-3.5">
-            <a id="naverMapLink" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9D%98%EC%99%95%EC%8B%9C%20%EC%96%91%EC%A7%80%ED%8E%B8%EB%A1%9C%2039-18" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 py-2.5 rounded-xl bg-[#03C75A] text-white text-xs font-semibold shadow-xs hover:opacity-90 transition">
+            <a id="naverMapLink" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9D%98%EC%99%95%EC%8B%9C%20%EC%96%91%EC%A7%80%ED%8E%B8%EB%A1%9C%2039-18" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#03C75A] text-white text-xs font-semibold shadow-xs hover:opacity-90 transition">
+              <!-- 네이버지도 아이콘 -->
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="6" fill="#FFFFFF"/>
+                <path d="M7 6.5h3.6l3.1 4.6V6.5H17v11h-3.6l-3.1-4.6v4.6H7z" fill="#03C75A"/>
+              </svg>
               <span>네이버지도</span>
             </a>
-            <a id="kakaoMapLink" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9D%98%EC%99%95%EC%8B%9C%20%EC%96%91%EC%A7%80%ED%8E%B8%EB%A1%9C%2039-18" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 py-2.5 rounded-xl bg-[#FEE500] text-[#191919] text-xs font-semibold shadow-xs hover:opacity-90 transition">
+            <a id="kakaoMapLink" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9D%98%EC%99%95%EC%8B%9C%20%EC%96%91%EC%A7%80%ED%8E%B8%EB%A1%9C%2039-18" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#FEE500] text-[#191919] text-xs font-semibold shadow-xs hover:opacity-90 transition">
+              <!-- 카카오맵 아이콘 -->
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="6" fill="#191919"/>
+                <path d="M12 4.5c-3.3 0-6 2.6-6 5.8 0 4.2 6 9.2 6 9.2s6-5 6-9.2c0-3.2-2.7-5.8-6-5.8z" fill="#FEE500"/>
+                <circle cx="12" cy="10.3" r="2.3" fill="#191919"/>
+              </svg>
               <span>카카오맵</span>
             </a>
           </div>
@@ -463,6 +474,11 @@
     function closeLightbox() {
       document.getElementById('lightboxModal').classList.add('hidden');
     }
+
+    // ESC 키로 사진 확대 화면 닫기
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
 
     window.addEventListener('DOMContentLoaded', () => {
       renderInvitation();
