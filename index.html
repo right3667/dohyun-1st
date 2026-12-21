@@ -467,7 +467,7 @@
   </main>
 
   <!-- 사진 크게 보기 라이트박스 -->
-  <div id="lightboxModal" onclick="if (event.target === this) closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 select-none">
+  <div id="lightboxModal" onclick="if (event.target === this) closeLightbox()" class="hidden fixed inset-0 z-50 overscroll-none bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 select-none">
     <!-- 닫기 버튼 -->
     <button type="button" onclick="closeLightbox()" aria-label="닫기" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
@@ -627,6 +627,17 @@
       renderCalendar(invitationData.eventDate);
     }
 
+    // 사진을 보는 동안 뒤 페이지를 완전히 고정 (iOS는 overflow:hidden 만으로는 뒤 화면이 움직임)
+    let savedScrollY = 0;
+    function lockPageScroll() {
+      savedScrollY = window.scrollY;
+      Object.assign(document.body.style, { position: 'fixed', top: `-${savedScrollY}px`, left: '0', right: '0', width: '100%' });
+    }
+    function unlockPageScroll() {
+      Object.assign(document.body.style, { position: '', top: '', left: '', right: '', width: '' });
+      window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+    }
+
     // 사진 크게 보기: 같은 묶음(data-lightbox-group) 안에서 이전/다음으로 이동
     let lightboxItems = [];
     let lightboxIndex = 0;
@@ -639,7 +650,7 @@
       lightboxIndex = Math.max(0, lightboxItems.findIndex(item => item.src === img.src));
       showLightboxItem();
       document.getElementById('lightboxModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      lockPageScroll();
     }
 
     function showLightboxItem() {
@@ -660,7 +671,7 @@
 
     function closeLightbox() {
       document.getElementById('lightboxModal').classList.add('hidden');
-      document.body.style.overflow = '';
+      unlockPageScroll();
     }
 
     function isLightboxOpen() {
@@ -695,6 +706,12 @@
       }
       touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     }, { passive: true });
+
+    // 한 손가락으로 밀 때는 브라우저 기본 스크롤을 막아 화면이 흔들리지 않게 함
+    // (두 손가락 확대, 확대된 상태에서 둘러보기는 그대로 허용)
+    lightboxModal.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 1 && !usedMultiTouch && !isPageZoomed()) e.preventDefault();
+    }, { passive: false });
 
     lightboxModal.addEventListener('touchend', (e) => {
       // 손가락이 모두 떨어진 뒤에만 판단
