@@ -480,7 +480,7 @@
       <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
     </button>
     <!-- 사진 자리를 고정 크기로 잡아 두어, 사진이 늦게 불러와져도 화면이 들썩이지 않게 함 -->
-    <div class="w-full h-[75vh] flex items-center justify-center">
+    <div class="w-full h-[75vh] h-[75svh] flex items-center justify-center">
       <img id="lightboxImg" src="" alt="확대 사진" class="max-w-full max-h-full rounded-2xl shadow-2xl object-contain transition-opacity duration-200" />
     </div>
     <p id="lightboxCaption" class="text-white/90 font-serif text-sm mt-3"></p>
@@ -630,15 +630,16 @@
       renderCalendar(invitationData.eventDate);
     }
 
-    // 사진을 보는 동안 뒤 페이지를 완전히 고정 (iOS는 overflow:hidden 만으로는 뒤 화면이 움직임)
-    let savedScrollY = 0;
+    // 사진을 보는 동안 뒤 페이지 스크롤 막기
+    // (body 를 position:fixed 로 고정하면 아이폰 사파리 주소창이 다시 펼쳐지며 화면이 들썩이므로 쓰지 않음.
+    //  한 손가락 스크롤은 아래 touchmove 에서 막음)
     function lockPageScroll() {
-      savedScrollY = window.scrollY;
-      Object.assign(document.body.style, { position: 'fixed', top: `-${savedScrollY}px`, left: '0', right: '0', width: '100%' });
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
     }
     function unlockPageScroll() {
-      Object.assign(document.body.style, { position: '', top: '', left: '', right: '', width: '' });
-      window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
     }
 
     // 사진 크게 보기: 같은 묶음(data-lightbox-group) 안에서 이전/다음으로 이동
