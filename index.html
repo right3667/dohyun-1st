@@ -479,7 +479,10 @@
     <button type="button" id="lightboxNext" onclick="moveLightbox(1)" aria-label="다음 사진" class="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
     </button>
-    <img id="lightboxImg" src="" alt="확대 사진" class="max-w-full max-h-[75vh] rounded-2xl shadow-2xl object-contain" />
+    <!-- 사진 자리를 고정 크기로 잡아 두어, 사진이 늦게 불러와져도 화면이 들썩이지 않게 함 -->
+    <div class="w-full h-[75vh] flex items-center justify-center">
+      <img id="lightboxImg" src="" alt="확대 사진" class="max-w-full max-h-full rounded-2xl shadow-2xl object-contain transition-opacity duration-200" />
+    </div>
     <p id="lightboxCaption" class="text-white/90 font-serif text-sm mt-3"></p>
     <span id="lightboxCounter" class="text-white/50 text-xs mt-1"></span>
   </div>
@@ -656,7 +659,18 @@
     function showLightboxItem() {
       const item = lightboxItems[lightboxIndex];
       const many = lightboxItems.length > 1;
-      document.getElementById('lightboxImg').src = item.src;
+      const imgEl = document.getElementById('lightboxImg');
+      if (imgEl.getAttribute('src') !== item.src) {
+        imgEl.style.opacity = '0';
+        imgEl.onload = () => { imgEl.style.opacity = '1'; };
+        imgEl.src = item.src;
+        if (imgEl.complete) imgEl.style.opacity = '1';
+      }
+      // 앞뒤 사진을 미리 불러와 넘길 때 바로 보이게 함
+      [-1, 1].forEach(step => {
+        const next = lightboxItems[(lightboxIndex + step + lightboxItems.length) % lightboxItems.length];
+        if (next) new Image().src = next.src;
+      });
       document.getElementById('lightboxCaption').textContent = item.caption;
       document.getElementById('lightboxCounter').textContent = many ? `${lightboxIndex + 1} / ${lightboxItems.length}` : '';
       document.getElementById('lightboxPrev').classList.toggle('hidden', !many);
